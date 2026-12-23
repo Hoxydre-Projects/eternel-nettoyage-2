@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Simulateur de devis : Eternel Nettoyage à Annecy</title>
+<meta name="description" content="Décrivez votre lieu et le travail à réaliser pour recevoir un pré-devis d'Eternel Nettoyage.">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+<p class="bandeau">Maquette de démonstration, site non officiel</p>
+<div class="wrap">
+<div class="header-actions header-liens"><a class="btn-ghost" href="https://g.page/r/CRizmTY9hmMIEBM/review">Avis Google</a><a class="btn-ghost" href="https://www.prestataire-nettoyage.fr/entreprise-eternel-nettoyage.fr">Prestataire Nettoyage</a></div>
+<a class="brand reflet" href="index.html"><img src="images/logo-eternel-nettoyage-dore-sur-fond-tra.svg" alt="Eternel Nettoyage, accueil" width="113" height="80"></a>
+<nav aria-label="Principal"><ul class="menu"><li><a href="index.html">Accueil</a></li><li><a href="prestations.html">Prestations</a></li><li><a href="devis.html" aria-current="page">Simulateur de devis</a></li><li><a href="articles.html">Articles</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+<div class="header-actions"><a href="tel:+33970707591">09 70 70 75 91</a><a class="btn" href="devis.html">Demander un devis</a></div>
+</div>
+</header>
+<main>
+<section class="page-head"><div class="wrap"><h1>Simulateur de devis</h1><p class="lede">Décrivez votre besoin en trois étapes pour recevoir un pré-devis.</p></div></section>
+
+<section class="section"><div class="wrap">
+<noscript><p>Ce formulaire a besoin de JavaScript. Vous pouvez aussi appeler le <a href="tel:+33970707591">09 70 70 75 91</a>.</p></noscript>
+<form class="form" id="devis" method="post">
+<fieldset data-etape>
+<legend>Étape 1 sur 3 : la prestation</legend>
+<div class="form">
+<label>Prestation souhaitée<select name="prestation" required>
+<option value="">Choisissez une prestation</option>
+<option>Entretien / ménage régulier</option>
+<option>Nettoyage fin de chantier</option>
+<option>Nettoyage / décapage terrasse</option>
+<option>Nettoyage copropriété</option>
+<option>Soufflage / Nettoyage parking</option>
+<option>Décapage, cirage sol thermoplastique</option>
+<option>Shampouinage moquette</option>
+<option>Enlèvement de chewing-gum / tous supports</option>
+<option>Lavage tous types de sols</option>
+<option>Lavage de vitres jusqu'à 25 mètres de hauteur</option>
+<option>Nettoyage façade (bardage, crépi, ciment…)</option>
+<option>Autre prestation</option>
+</select></label>
+<button class="btn" type="button" data-suivant>Continuer</button>
+</div>
+</fieldset>
+
+<fieldset data-etape>
+<legend>Étape 2 sur 3 : le travail</legend>
+<div class="form">
+<label>Travail à réaliser<textarea name="message" required></textarea></label>
+<label>Surface en m² (facultatif)<input name="surface" inputmode="numeric"></label>
+<label>Date souhaitée (facultatif)<input name="date" type="date"></label>
+<label>Fréquence<select name="frequence"><option>À définir</option><option>Une seule fois</option><option>Régulièrement</option></select></label>
+<button class="btn" type="button" data-suivant>Continuer</button>
+<button class="btn-ghost" type="button" data-retour>Revenir à la prestation</button>
+</div>
+</fieldset>
+
+<fieldset data-etape>
+<legend>Étape 3 sur 3 : vos coordonnées</legend>
+<div class="form">
+<label>Nom<input name="name" autocomplete="name" required></label>
+<label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+<label>Téléphone (facultatif)<input name="telephone" type="tel" autocomplete="tel"></label>
+<label>Société (facultatif)<input name="societe" autocomplete="organization"></label>
+<label>Adresse (facultatif)<input name="adresse" autocomplete="street-address"></label>
+<button class="btn" type="submit">Recevoir le pré-devis</button>
+<button class="btn-ghost" type="button" data-retour>Revenir au travail</button>
+</div>
+</fieldset>
+<label class="hp" aria-hidden="true">Ne pas remplir<input name="website" tabindex="-1" autocomplete="off"></label>
+<p id="retour-envoi" role="status" aria-live="polite"></p>
+</form>
+</div></section>
+</main>
+<details class="rappel-discret"><summary>Être rappelé</summary><p><a href="contact.html">Laisser mes coordonnées</a></p><p><a href="tel:+33970707591">09 70 70 75 91</a></p></details>
+<footer class="site-footer"><div class="wrap">
+<div><p class="brand">Eternel Nettoyage</p><p>Nettoyage professionnel sur Annecy</p><p>SIREN 511 102 444</p></div>
+<p>1 B chemin du Piou<br>74940 Annecy</p>
+<p><a href="tel:+33970707591">09 70 70 75 91</a><br><a href="tel:+33624853570">06 24 85 35 70</a><br><a href="https://www.eternel-nettoyage.fr/client">Espace client</a><br><a href="https://www.eternel-nettoyage.fr/legal.php">Mentions légales</a><br><a href="https://www.eternel-nettoyage.fr/vie-privee.php">Vie privée</a></p>
+</div></footer>
+<script>
+const form = document.getElementById('devis');
+const etapes = form.querySelectorAll('[data-etape]');
+const retour = document.getElementById('retour-envoi');
+let courante = 0;
+form.noValidate = true;
+
+function montrer(numero) {
+  courante = numero;
+  etapes.forEach(function (etape, i) { etape.hidden = i !== numero; });
+}
+function valide() {
+  const champs = etapes[courante].querySelectorAll('input, select, textarea');
+  return Array.from(champs).every(function (champ) { return champ.reportValidity(); });
+}
+function avancer() {
+  if (valide()) {
+    montrer(courante + 1);
+    etapes[courante].querySelector('select, textarea, input').focus();
+  }
+}
+form.querySelectorAll('[data-suivant]').forEach(function (b) { b.addEventListener('click', avancer); });
+form.querySelectorAll('[data-retour]').forEach(function (b) {
+  b.addEventListener('click', function () { montrer(courante - 1); });
+});
+
+form.addEventListener('submit', async function (event) {
+  event.preventDefault();
+  if (courante < etapes.length - 1) { avancer(); return; }
+  if (!valide()) { return; }
+  const d = new FormData(form);
+  const message = [
+    'Demande de pré-devis',
+    'Prestation : ' + d.get('prestation'),
+    'Travail : ' + d.get('message'),
+    'Surface : ' + d.get('surface'),
+    'Date : ' + d.get('date'),
+    'Fréquence : ' + d.get('frequence'),
+    'Téléphone : ' + d.get('telephone'),
+    'Société : ' + d.get('societe'),
+    'Adresse : ' + d.get('adresse')
+  ].join('\n');
+  const bouton = form.querySelector('[type="submit"]');
+  bouton.disabled = true;
+  retour.textContent = 'Envoi en cours…';
+  try {
+    const reponse = await fetch('__API_URL__/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: d.get('name'), email: d.get('email'), message: message, website: d.get('website') })
+    });
+    if (!reponse.ok) { throw new Error('envoi refusé'); }
+    form.reset();
+    montrer(0);
+    retour.textContent = 'Votre demande de pré-devis est envoyée.';
+  } catch (erreur) {
+    retour.textContent = "L'envoi n'a pas marché. Réessayez ou appelez le 09 70 70 75 91.";
+  }
+  bouton.disabled = false;
+});
+
+montrer(0);
+</script>
+</body>
+</html>
